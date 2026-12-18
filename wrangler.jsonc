@@ -1,0 +1,9 @@
+// Cloudflare Workers 靜態網站設定（取代 GitHub Pages）
+// 網站內容就是 repo 根目錄；不上傳的檔案列在 .assetsignore
+{
+  "name": "ess",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./"
+  }
+}

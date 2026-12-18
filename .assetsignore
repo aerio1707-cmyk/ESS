@@ -1,0 +1,22 @@
+# 只上傳網頁需要的檔案：browser-app/、core/、config/ 裡的兩個 json、_redirects
+.git
+.github
+.gitignore
+.gitleaks.toml
+.gitleaksignore
+.assetsignore
+.nojekyll
+wrangler.jsonc
+README.md
+cli.py
+requirements.txt
+tests/
+scripts/
+**/__pycache__/
+venv/
+output/
+config/mapping_profiles/
+# 真實客戶資料樣本檔，雙重保險不上傳
+*.xlsx
+*.xls
+*.csv
