@@ -39,8 +39,8 @@ def test_clean_tax_id_does_not_pad_when_length_matches_mode():
 
 def test_clean_tax_id_personal_id_not_padded():
     profile = profile_column(["12345678"])
-    clean, anomalies = clean_tax_id("A104250525", profile)
-    assert clean == "A104250525"
+    clean, anomalies = clean_tax_id("A123456789", profile)
+    assert clean == "A123456789"
     assert AnomalyCode.PERSONAL_ID in anomalies
 
 
