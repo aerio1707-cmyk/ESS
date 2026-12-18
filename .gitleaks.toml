@@ -1,0 +1,46 @@
+# 共用機密與個資掃描規則（public 版，2026-12-18）。主檔在 claude-config/security/，要改請先改主檔再同步。
+# 共用掃描規則（公開 repo 嚴格版）— 母版在 claude-config/security/，改這裡再同步到各 repo
+# 內建金鑰規則 + 台灣身分證、手機、個人信箱
+title = "Aerio shared rules (public repos, strict)"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tw-national-id"
+description = "台灣身分證／居留證格式（1 英文字母 + 1或2 + 8 碼數字）"
+regex = '''\b[A-Z][12]\d{8}\b'''
+
+[[rules]]
+id = "tw-mobile"
+description = "台灣手機號碼"
+regex = '''(?:\+886[-\s]?|\b0)9\d{2}[-\s]?\d{3}[-\s]?\d{3}\b'''
+
+[[rules]]
+id = "personal-email"
+description = "個人信箱（gmail、yahoo、hotmail、outlook 等）"
+regex = '''\b[A-Za-z0-9._%+-]+@(?:gmail|yahoo|hotmail|outlook|icloud|msn)\.[a-z.]{2,}\b'''
+
+# ---- 你常用服務的金鑰（內建規則抓不到或只靠通用規則）----
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase 新版 secret key（sb_secret_ 開頭，等同 service_role）"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''\bsk-or-v1-[a-f0-9]{64}\b'''
+keywords = ["sk-or-v1-"]
+
+[[rules]]
+id = "anthropic-api-key-any"
+description = "Anthropic API key（sk-ant- 開頭）"
+regex = '''\bsk-ant-(?:api|admin)\d{2}-[A-Za-z0-9_-]{80,}'''
+keywords = ["sk-ant-"]
+
+[[allowlists]]
+description = "公認的範例號碼與明確標示的假資料"
+regexes = ['''\bA123456789\b''', '''\b[A-Z][12]0{8}\b''', '''\b09\d{2}-?000-?000\b''', '''\b0912-?345-?678\b''']
+paths = ['''(^|/)node_modules/''', '''(^|/)(package-lock\.json|pnpm-lock\.yaml|Cargo\.lock)$''']
